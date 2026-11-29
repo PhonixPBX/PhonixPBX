@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "description": "Python deps follow the Alpine py3-* packages (pyproject.toml, dev/constraints-alpine-3.24.txt), so only actions and base images are updated.",
+  "enabledManagers": ["github-actions", "dockerfile"],
+  "packageRules": [
+    {
+      "description": "An Alpine release upgrade (3.24 -> 3.25) is a manual change across the repo; take patch releases only.",
+      "matchDepNames": ["docker.io/library/alpine"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["docker.io/library/alpine"],
+      "groupName": "alpine"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    }
+  ]
+}
