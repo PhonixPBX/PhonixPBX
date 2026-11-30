@@ -1,17 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "description": "Python deps follow the Alpine py3-* packages (pyproject.toml, dev/constraints-alpine-3.24.txt), so only actions and base images are updated.",
+  "description": "Python deps follow the Alpine py3-* packages (pyproject.toml, dev/constraints-alpine-3.24.txt), so only actions, base images and pins marked '# renovate:' are updated.",
   "enabledManagers": ["github-actions", "dockerfile", "custom.regex"],
   "customManagers": [
     {
-      "description": "lego is pinned to an Alpine edge build; edge only keeps the latest revision, so follow it.",
+      "description": "A '# renovate: datasource=<d> depName=<n> [registryUrl=<u>] [extractVersion=<re>]' comment directly above a [ARG ]<X>_VERSION=<v> or <X>_VERSION=${<X>_VERSION:-<v>} line.",
       "customType": "regex",
-      "managerFilePatterns": ["/(^|/)Containerfile$/", "/^image/lib/common\\.sh$/"],
-      "matchStrings": ["LEGO_VERSION=(\\$\\{LEGO_VERSION:-)?(?<currentValue>[0-9][^}\\s]*)"],
-      "depNameTemplate": "lego",
-      "datasourceTemplate": "apk",
-      "registryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine?branch=edge&components=community&arch=x86_64"
+      "managerFilePatterns": ["/(^|/)Containerfile$/", "/\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( registryUrl=(?<registryUrl>\\S+))?( extractVersion=(?<extractVersion>\\S+))?\\n(ARG )?[A-Z_]+_VERSION=(\\$\\{[A-Z_]+:-)?(?<currentValue>[^}\\s]+)"
+      ]
     }
   ],
   "packageRules": [
@@ -28,6 +27,22 @@
     {
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
+    },
+    {
+      "description": "Patch releases merge once CI passes (lego, Alpine, Hugo, actions).",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "No automerge: the bump needs vendor-update.sh, and CI does not check the vendored files.",
+      "matchFileNames": ["scripts/vendor-update.sh"],
+      "automerge": false,
+      "groupName": "vendored front-end assets",
+      "prBodyNotes": ["Run `scripts/vendor-update.sh` on this branch and commit the vendored files and `phonix/web/static/vendor/VERSIONS`; the version bump alone does not change the UI."]
+    },
+    {
+      "matchDepNames": ["gohugoio/hugo"],
+      "prBodyNotes": ["Run `scripts/help-build.sh` on this branch and commit `phonix/web/static/help/` if the output changed (CI runs `help-build.sh check`)."]
     }
   ]
 }

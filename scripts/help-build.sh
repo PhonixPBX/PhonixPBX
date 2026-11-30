@@ -7,6 +7,7 @@
 #   scripts/help-build.sh check    fail if the committed output is out of date (CI)
 set -eu
 
+# renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
 HUGO_VERSION=0.166.0
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)

@@ -5,10 +5,14 @@
 # Only the files the UI uses are copied; versions + SHA256 go to vendor/VERSIONS.
 set -eu
 
+# renovate: datasource=npm depName=@tabler/core
 TABLER_VERSION=1.7.1
+# renovate: datasource=npm depName=@tabler/icons-webfont
 ICONS_VERSION=3.49.0
+# renovate: datasource=npm depName=htmx.org
 HTMX_VERSION=4.0.0
 # charts; the ApexCharts that Tabler bundles is no longer MIT licensed (since 5.1.0)
+# renovate: datasource=npm depName=uplot
 UPLOT_VERSION=1.6.32
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)

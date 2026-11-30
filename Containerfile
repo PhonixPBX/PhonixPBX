@@ -58,6 +58,7 @@ RUN apk add --no-cache \
 
 # lego >= 5.2 is only in Alpine edge; same pinned version as the appliance
 # images (LEGO_VERSION in image/lib/common.sh)
+# renovate: datasource=apk depName=lego registryUrl=https://dl-cdn.alpinelinux.org/alpine?branch=edge&components=community&arch=x86_64
 ARG LEGO_VERSION=5.5.2-r2
 RUN apk add --no-cache --repository https://dl-cdn.alpinelinux.org/alpine/edge/community "lego=$LEGO_VERSION"
 

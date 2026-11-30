@@ -18,6 +18,7 @@ LOCAL_REPO=$OUT/repo
 # build runs on the Alpine release. build-apk.sh puts it into the local
 # repository, where it wins over the release's lego 4. Pinned for reproducible
 # builds: edge drops old versions, bump it (and the Containerfiles) then.
+# renovate: datasource=apk depName=lego registryUrl=https://dl-cdn.alpinelinux.org/alpine?branch=edge&components=community&arch=x86_64
 LEGO_VERSION=${LEGO_VERSION:-5.5.2-r2}
 LEGO_REPO=${LEGO_REPO:-$ALPINE_MIRROR/edge/community}
 SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(date +%s)}
