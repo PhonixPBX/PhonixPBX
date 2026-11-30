@@ -2,7 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "description": "Python deps follow the Alpine py3-* packages (pyproject.toml, dev/constraints-alpine-3.24.txt), so only actions and base images are updated.",
-  "enabledManagers": ["github-actions", "dockerfile"],
+  "enabledManagers": ["github-actions", "dockerfile", "custom.regex"],
+  "customManagers": [
+    {
+      "description": "lego is pinned to an Alpine edge build; edge only keeps the latest revision, so follow it.",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Containerfile$/", "/^image/lib/common\\.sh$/"],
+      "matchStrings": ["LEGO_VERSION=(\\$\\{LEGO_VERSION:-)?(?<currentValue>[0-9][^}\\s]*)"],
+      "depNameTemplate": "lego",
+      "datasourceTemplate": "apk",
+      "registryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine?branch=edge&components=community&arch=x86_64"
+    }
+  ],
   "packageRules": [
     {
       "description": "An Alpine release upgrade (3.24 -> 3.25) is a manual change across the repo; take patch releases only.",
