@@ -26,7 +26,7 @@ env:
 
 jobs:
   changes:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: read
     outputs:
@@ -54,13 +54,13 @@ jobs:
   build:
     needs: changes
     if: needs.changes.outputs.build == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         board: [pc-amd64, rpi-arm64, pc-x86, lxc-amd64, lxc-arm64]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Tag matches the version
@@ -126,7 +126,7 @@ jobs:
         run: image/test-qemu.sh --board pc-x86 --firmware bios --timeout 900
       - name: Upload serial logs
         if: always() && (matrix.board == 'pc-amd64' || matrix.board == 'pc-x86')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: serial-logs-${{ matrix.board }}
           path: image/work/qemu/*.log
@@ -136,7 +136,7 @@ jobs:
         run: echo "incus=incus-${BOARD#lxc-}" >> "$GITHUB_OUTPUT"
         env:
           BOARD: ${{ matrix.board }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: phonix-${{ matrix.board }}
           # disk image + update bundle, or (lxc-*) rootfs, lxc metadata, Incus image and update bundle
@@ -153,12 +153,12 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: phonix-*
           merge-multiple: true
@@ -177,7 +177,7 @@ jobs:
           else
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           body_path: ${{ runner.temp }}/notes.md
           prerelease: ${{ steps.kind.outputs.prerelease }}
@@ -195,7 +195,7 @@ jobs:
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     concurrency:
@@ -205,7 +205,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: phonix-*
           merge-multiple: true
@@ -233,7 +233,7 @@ jobs:
   website:
     needs: [release, nightly]
     if: always() && (needs.release.result == 'success' || needs.nightly.result == 'success')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Trigger the website rebuild
         env:
