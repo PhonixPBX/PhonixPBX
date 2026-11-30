@@ -6,6 +6,13 @@ All notable changes to PhonixPBX are documented in this file. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- The disk images, the LXC/Incus images and the container image `ghcr.io/phonixpbx/phonix` include the current
+  Alpine Linux 3.24 security updates: nginx 1.30.8, OpenSSL 3.5.9-r1, libxml2 2.13.9-r5, krb5 1.22.3 and
+  expat 2.11.0. nginx serves the web interface over HTTPS, so updating is recommended. The disk images also get
+  Linux 6.18.65 (Raspberry Pi: 6.18.64).
+
 ## [1.12.0] - 2026-11-07
 
 ### Changed
