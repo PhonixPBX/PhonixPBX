@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   lint-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         python: ["3.10", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install
@@ -32,9 +32,9 @@ jobs:
         run: pytest -q
 
   shell:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck system and image scripts
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
@@ -54,9 +54,9 @@ jobs:
         run: python3 -m py_compile system/libexec/verify-manifest image/lib/qemutest.py
 
   manual:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: committed manual matches docs/manual
         run: |
           v=$(sed -n 's/^HUGO_VERSION=//p' scripts/help-build.sh)
@@ -66,9 +66,9 @@ jobs:
 
   asterisk:
     # generated configuration must load in the Asterisk 22 of the appliance
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build dev image (Alpine 3.24, Asterisk 22)
         run: docker build -t phonix-dev:3.24 -f dev/Containerfile dev
       - name: Asterisk / SIPp integration tests
