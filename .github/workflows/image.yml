@@ -1,7 +1,8 @@
 name: image
 
 # Disk images, update bundles and system container tarballs for every board.
-#   nightly (default branch):  only with new commits since the last nightly, publishes the `nightly` pre-release
+#   nightly (default branch):  only with new commits or Alpine package updates since the last nightly,
+#                              publishes the `nightly` pre-release
 #   manual run:                always builds; on the default branch also publishes the `nightly` pre-release
 #   v* tag:                    release with the images
 #   pull request:              build and test, nothing is published
@@ -32,12 +33,14 @@ jobs:
     outputs:
       build: ${{ steps.check.outputs.build }}
     steps:
-      - name: New commits since the last nightly build
+      - uses: actions/checkout@v7
+      - name: New commits or Alpine package updates since the last nightly build
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           WORKFLOW: image.yml
+          PACKAGES: "*.packages"
         run: |
           build=true
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
@@ -47,6 +50,16 @@ jobs:
             if [ "$last" = "$GITHUB_SHA" ]; then
               build=false
               echo "::notice::no commits since the last nightly build ($last)"
+              if gh release download nightly -p "$PACKAGES" -D "$RUNNER_TEMP/nightly" &&
+                updates=$(scripts/alpine-updates.sh "$RUNNER_TEMP/nightly"); then
+                if [ -n "$updates" ]; then
+                  build=true
+                  echo "::notice::Alpine package updates since the last nightly build"
+                  { echo '### Alpine package updates'; echo '```'; echo "$updates"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+                fi
+              else
+                echo "::warning::could not check for Alpine package updates"
+              fi
             fi
           fi
           echo "build=$build" >> "$GITHUB_OUTPUT"
@@ -219,7 +232,7 @@ jobs:
           Automatic build of \`${GITHUB_REF_NAME}\` at ${short} ($(date -u +%Y-%m-%d)).
 
           Development snapshot - not for production. Images are rebuilt every night when the
-          default branch has new commits. Update bundles are only accepted by systems built with the same
+          default branch has new commits or Alpine has package updates. Update bundles are only accepted by systems built with the same
           signing key. The \`lxc\`/\`incus\` tarballs are system container images (Proxmox VE,
           LXC, Incus); the OCI image is
           \`ghcr.io/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/phonix:edge\`. See docs/INSTALL.md.
@@ -227,7 +240,7 @@ jobs:
           gh release delete nightly --cleanup-tag --yes 2>/dev/null || true
           gh release create nightly --prerelease --target "$GITHUB_SHA" \
             --title "Nightly build ${short}" --notes-file notes.md \
-            out/phonix-*.img.zst out/phonix-*.update out/phonix-*.tar.xz out/SHA256SUMS
+            out/phonix-*.img.zst out/phonix-*.update out/phonix-*.tar.xz out/phonix-*.packages out/SHA256SUMS
 
   # rebuild phonixpbx.org so its download section shows the new release or nightly
   website:

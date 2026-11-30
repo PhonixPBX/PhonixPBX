@@ -1,7 +1,8 @@
 name: container
 
 # OCI image ghcr.io/<owner>/phonix (Containerfile) for linux/amd64 and linux/arm64.
-#   nightly (default branch):   edge, sha-<short>; only with new commits since the last nightly
+#   nightly (default branch):   edge, sha-<short>; only with new commits or Alpine package updates
+#                               since the last nightly
 #   manual run:                 always builds; edge, sha-<short> on the default branch
 #   v* tag:                     <version> (v stripped), latest (not for pre-releases)
 #   pull request:               amd64 build + smoke test, nothing is pushed
@@ -36,12 +37,15 @@ jobs:
     outputs:
       build: ${{ steps.check.outputs.build }}
     steps:
-      - name: New commits since the last nightly build
+      - uses: actions/checkout@v7
+      - name: New commits or Alpine package updates since the last nightly build
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           WORKFLOW: container.yml
+          # the OCI image has the Alpine packages of the lxc images (nightly release assets)
+          PACKAGES: "*-lxc-*.packages"
         run: |
           build=true
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
@@ -51,6 +55,16 @@ jobs:
             if [ "$last" = "$GITHUB_SHA" ]; then
               build=false
               echo "::notice::no commits since the last nightly build ($last)"
+              if gh release download nightly -p "$PACKAGES" -D "$RUNNER_TEMP/nightly" &&
+                updates=$(scripts/alpine-updates.sh "$RUNNER_TEMP/nightly"); then
+                if [ -n "$updates" ]; then
+                  build=true
+                  echo "::notice::Alpine package updates since the last nightly build"
+                  { echo '### Alpine package updates'; echo '```'; echo "$updates"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+                fi
+              else
+                echo "::warning::could not check for Alpine package updates"
+              fi
             fi
           fi
           echo "build=$build" >> "$GITHUB_OUTPUT"
