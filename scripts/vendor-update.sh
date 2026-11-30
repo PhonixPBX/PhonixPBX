@@ -6,11 +6,11 @@
 set -eu
 
 # renovate: datasource=npm depName=@tabler/core
-TABLER_VERSION=1.7.1
+TABLER_VERSION=1.7.5
 # renovate: datasource=npm depName=@tabler/icons-webfont
-ICONS_VERSION=3.49.0
+ICONS_VERSION=3.54.0
 # renovate: datasource=npm depName=htmx.org
-HTMX_VERSION=4.0.0
+HTMX_VERSION=4.0.2
 # charts; the ApexCharts that Tabler bundles is no longer MIT licensed (since 5.1.0)
 # renovate: datasource=npm depName=uplot
 UPLOT_VERSION=1.6.32
