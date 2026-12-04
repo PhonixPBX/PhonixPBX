@@ -43,7 +43,8 @@
     </form>
   </div>
 {% elif state == "error" %}
-  <div class="alert alert-danger mt-3 mb-0" role="alert">
+  {# data-upload-again: phonix.js shows the upload field again that a successful upload hid #}
+  <div class="alert alert-danger mt-3 mb-0" role="alert" data-upload-again>
     {% if job.interrupted %}{{ _('The update was interrupted before it finished (see <a href="/status/logs">Status &rarr; Logs</a>). Upload the file again.') }}
     {% else %}{{ _("Update rejected: %(error)s", error=job.message) }}{% endif %}
   </div>

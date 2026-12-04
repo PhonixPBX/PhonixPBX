@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: pl\n"
@@ -1512,6 +1512,10 @@ msgstr "Limit czasu między cyframi kodu funkcji (ms)"
 msgid "February"
 msgstr "Luty"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "Plik jest za duży (maks. {size})"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "Pliki są konwertowane do formatu WAV 8 kHz mono."
 
@@ -2639,8 +2643,8 @@ msgid ""
 "Pattern %(pattern)s is also used by %(name)s, and phone %(phone)s may use both providers. Block one of them on the "
 "phone first."
 msgstr ""
-"Wzorzec wybierania %(pattern)s jest używany także przez %(name)s, a telefon %(phone)s może korzystać z obu dostawców. "
-"Najpierw proszę zablokować jednego z nich w telefonie."
+"Wzorzec wybierania %(pattern)s jest używany także przez %(name)s, a telefon %(phone)s może korzystać z obu dostawców."
+" Najpierw proszę zablokować jednego z nich w telefonie."
 
 msgid "Pending changes"
 msgstr "Oczekujące zmiany"
@@ -2948,6 +2952,9 @@ msgstr "Przeładowanie serwera WWW nie powiodło się: %(error)s"
 
 msgid "Remove day"
 msgstr "Usuń dzień"
+
+msgid "Remove file"
+msgstr "Usuń plik"
 
 msgid "Remove option"
 msgstr "Usuń opcję"
@@ -3630,6 +3637,9 @@ msgstr ""
 msgid "This field is required"
 msgstr "To pole jest wymagane"
 
+msgid "This file type is not allowed"
+msgstr "Ten typ pliku jest niedozwolony"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "To nie jest plik konfiguracyjny PhonixPBX"
 
@@ -3868,6 +3878,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "Przesyłanie zakończone. Uruchamianie aktualizacji ..."
 
+msgid "Upload failed"
+msgstr "Przesyłanie nie powiodło się"
+
 msgid "Uploaded"
 msgstr "Przesłano"
 
@@ -3876,9 +3889,6 @@ msgstr "Przesłany plik audio"
 
 msgid "Uploaded files"
 msgstr "Przesłane pliki"
-
-msgid "Uploading"
-msgstr "Przesyłanie:"
 
 msgid "Uptime"
 msgstr "Czas działania"

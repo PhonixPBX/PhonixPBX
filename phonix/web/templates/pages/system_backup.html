@@ -1,5 +1,6 @@
 {# SPDX-FileCopyrightText: 2026 The PhonixPBX contributors | SPDX-License-Identifier: Apache-2.0 #}
 {% extends "base.html" %}
+{% from "macros/forms.html" import dropzone with context %}
 {% from "macros/ui.html" import delete_button with context %}
 {% from "macros/lists.html" import list_header, list_footer, no_matches with context %}
 {% block content %}
@@ -41,8 +42,7 @@
       <div class="card-header"><h3 class="card-title">{{ _("Restore") }}</h3></div>
       <div class="card-body">
         <p class="text-secondary">{{ _("Upload a PhonixPBX backup (<code>.tar.zst</code>). You get a preview before anything changes.") }}</p>
-        <form action="/system/backup/upload" class="dropzone" data-dropzone data-param="file" data-max-mb="2048" data-accept=".zst" data-target="#restore-result" data-uploading="{{ _("Uploading") }}"
-              data-message="{{ _("Drop the backup here or click to upload") }}"></form>
+        {{ dropzone("/system/backup/upload", _("Drop the backup here or click to upload"), "#restore-result", accept=".zst", max_mb=2048) }}
         <div id="restore-result"></div>
       </div>
     </div>
@@ -52,8 +52,7 @@
       <div class="card-header"><h3 class="card-title">{{ _("Legacy AskoziaPBX") }}</h3></div>
       <div class="card-body">
         <p>{{ _("Import the <code>config.xml</code> of an AskoziaPBX 2.x system. You get a preview of what is imported, adapted (e.g. SIP to PJSIP) or dropped (analog/ISDN hardware) before anything changes.") }}</p>
-        <form action="/system/legacy/upload" class="dropzone" data-dropzone data-param="file" data-max-mb="10" data-accept=".xml" data-target="#legacy-result" data-uploading="{{ _("Uploading") }}"
-              data-message="{{ _("Drop config.xml here or click to upload") }}"></form>
+        {{ dropzone("/system/legacy/upload", _("Drop config.xml here or click to upload"), "#legacy-result", accept=".xml", max_mb=10) }}
         <div id="legacy-result" class="mt-3"></div>
         <hr>
         <p class="mb-2">{{ _("Export the current configuration in the legacy format (best effort; contains passwords in plain text).") }}</p>

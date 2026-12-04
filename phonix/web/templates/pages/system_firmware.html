@@ -1,6 +1,6 @@
 {# SPDX-FileCopyrightText: 2026 The PhonixPBX contributors | SPDX-License-Identifier: Apache-2.0 #}
 {% extends "base.html" %}
-{% from "macros/forms.html" import csrf, input, checkbox, form_errors with context %}
+{% from "macros/forms.html" import csrf, dropzone, input, checkbox, form_errors with context %}
 {% block content %}
 {% if result and result.ok %}
 <div class="alert alert-success" role="status">{{ icon("circle-check", "me-1") }}{{ _("The update was successful: PhonixPBX <strong>%(version)s</strong> is running.", version=result.version) }}</div>
@@ -69,8 +69,7 @@
         <span class="form-check-label">{{ _("I have taken a snapshot of this container") }}</span>
       </label>
       {% if not busy %}
-      <form action="/system/firmware/upload" class="dropzone" data-dropzone data-requires="#snapshot-confirm" data-param="file" data-max-mb="1024" data-accept=".update" data-target="#firmware-result" data-hide-on-success data-uploading="{{ _("Uploading") }}"
-            data-message="{{ _("Drop the update file here or click to upload") }}" data-processing="{{ _("Upload complete. Starting the update ...") }}"></form>
+      {{ dropzone("/system/firmware/upload", _("Drop the update file here or click to upload"), "#firmware-result", accept=".update", max_mb=1024, requires="#snapshot-confirm", processing=_("Upload complete. Starting the update ..."), hide_on_success=True) }}
       {% endif %}
       <div id="firmware-result">{{ job_html }}</div>
     </div></div>
@@ -79,8 +78,7 @@
       <h3 class="card-title">{{ _("Install an update") }}</h3>
       <p class="text-secondary">{{ _("Upload a signed <code>.update</code> bundle for this board. It is written to the inactive system slot; the configuration and data are kept. If the new firmware fails to start, the previous one is booted automatically.") }}</p>
       {% if not busy %}
-      <form action="/system/firmware/upload" class="dropzone" data-dropzone data-param="file" data-max-mb="1024" data-accept=".update" data-target="#firmware-result" data-hide-on-success data-uploading="{{ _("Uploading") }}"
-            data-message="{{ _("Drop the update file here or click to upload") }}" data-processing="{{ _("Upload complete. Starting the update ...") }}"></form>
+      {{ dropzone("/system/firmware/upload", _("Drop the update file here or click to upload"), "#firmware-result", accept=".update", max_mb=1024, processing=_("Upload complete. Starting the update ..."), hide_on_success=True) }}
       {% endif %}
       <div id="firmware-result">{{ job_html }}</div>
     </div></div>

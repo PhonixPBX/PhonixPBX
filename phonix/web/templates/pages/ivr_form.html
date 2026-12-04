@@ -1,6 +1,6 @@
 {# SPDX-FileCopyrightText: 2026 The PhonixPBX contributors | SPDX-License-Identifier: Apache-2.0 #}
 {% extends "base.html" %}
-{% from "macros/forms.html" import csrf, input, checkbox, select, radios, form_errors, submit, dest_select with context %}
+{% from "macros/forms.html" import csrf, dropzone, input, checkbox, select, radios, form_errors, submit, dest_select with context %}
 {% block help_anchor %}edit{% endblock %}
 {% block page_title %}{{ _("New IVR menu") if is_new else _("Edit IVR menu %(name)s", name=values.name) }}{% endblock %}
 {% block content %}
@@ -32,7 +32,7 @@
       <div class="tab-pane{% if active == "general" %} active show{% endif %}" id="tab-general" role="tabpanel">
         <div class="row">
           <div class="col-md-6">{{ input("name", _("Name"), values, errors, required=True) }}</div>
-          <div class="col-md-6">{{ input("extension", _("Number"), values, errors, attrs='inputmode="numeric" data-mask="digits"', help=_("Optional - menus can also be used only as destinations.")) }}</div>
+          <div class="col-md-6">{{ input("extension", _("Number"), values, errors, attrs='inputmode="numeric" data-input-mask="digits"', help=_("Optional - menus can also be used only as destinations.")) }}</div>
           <div class="col-md-6">{{ input("description", _("Description"), values, errors) }}</div>
           <div class="col-md-6">
             {{ checkbox("public_access", _("Reachable from outside"), values, errors) }}
@@ -48,9 +48,7 @@
           {{ radios("prompt_mode", _("Source"), values, errors, [("upload", _("Uploaded audio")), ("sound", _("Built-in sound"))]) }}
           <div data-show-if="prompt_mode=upload">
             <div id="prompt-select">{% include "partials/ivr_prompt_select.html" %}</div>
-            <div class="dropzone mb-3" data-dropzone data-url="/dialplan/ivr/prompts" data-param="file" data-max-mb="16"
-                 data-accept="audio/*,.wav,.mp3,.ogg,.flac" data-target="#prompt-select"
-                 data-message="{{ _("Drop an audio file here or click to upload (WAV, MP3, OGG or FLAC, converted to 8 kHz)") }}"></div>
+            <div class="mb-3">{{ dropzone("/dialplan/ivr/prompts", _("Drop an audio file here or click to upload (WAV, MP3, OGG or FLAC, converted to 8 kHz)"), "#prompt-select", accept="audio/*,.wav,.mp3,.ogg,.flac") }}</div>
             {# the controls belong to #ivr-record outside the menu form (forms cannot be nested) #}
             <div class="hr-text hr-text-start">{{ _("Record by phone") }}</div>
             {% if test_phones %}

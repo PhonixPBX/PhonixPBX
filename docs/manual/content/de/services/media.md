@@ -7,6 +7,8 @@ Unter *Dienste → Medien* verwalten Sie eigene Audiodateien: Wartemusik, eine e
 
 Neue Dateien entstehen in einem von drei Tabs: **Hochladen** (Wartemusik, Mailbox-Ansage oder IVR-Ansage), [**Per Telefon aufnehmen**](#record) und [**Aus Text erzeugen**](#tts). Darunter steht immer die [Liste aller Dateien](#files).
 
+Jede hochgeladene Datei erscheint unter ihrem Feld mit ihrer Größe und einem Fortschrittsbalken. Eine Datei, die nicht verwendet werden kann, zum Beispiel wegen ihres Typs, ihrer Größe oder ihres Audioformats, wird rot mit dem Grund markiert. Das **×** entfernt nur den Eintrag aus dieser Liste, keine hochgeladene Datei.
+
 Das Hochladen oder Löschen von Wartemusik und Mailbox-Ansage muss übernommen werden, bevor Anrufer die Änderung hören, siehe [Änderungen übernehmen]({{< relref "/getting-started/_index.md#apply" >}}).
 
 ## Wartemusik {#moh}

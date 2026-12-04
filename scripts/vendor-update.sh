@@ -6,9 +6,9 @@
 set -eu
 
 # renovate: datasource=npm depName=@tabler/core
-TABLER_VERSION=1.7.5
+TABLER_VERSION=1.8.1
 # renovate: datasource=npm depName=@tabler/icons-webfont
-ICONS_VERSION=3.54.0
+ICONS_VERSION=3.55.0
 # renovate: datasource=npm depName=htmx.org
 HTMX_VERSION=4.0.2
 # charts; the ApexCharts that Tabler bundles is no longer MIT licensed (since 5.1.0)
@@ -35,14 +35,18 @@ mkdir -p "$DEST"/tabler "$DEST"/icons/fonts "$DEST"/libs "$DEST"/htmx "$DEST"/up
 cp "$T/css/tabler.min.css" "$T/css/tabler-vendors.min.css" "$T/js/tabler.min.js" \
    "$T/js/tabler-theme.min.js" "$DEST/tabler/"
 cp "$I/tabler-icons.min.css" "$DEST/icons/"
-cp "$I/fonts/tabler-icons.woff2" "$DEST/icons/fonts/"
-# the CSS also references woff/ttf - drop those fallbacks (all supported browsers do woff2)
-sed -i -E 's#,url\("?\./fonts/tabler-icons\.woff\?[^)]*\)[^,;]*##g; s#,url\("?\./fonts/tabler-icons\.ttf\?[^)]*\)[^,;}]*##g' \
-    "$DEST/icons/tabler-icons.min.css"
+# the icon font is split by category (tabler-icons.<category>.woff2, one @font-face per unicode-range);
+# copy exactly the fonts the CSS references - the browser loads only those a page needs
+fonts=$(grep -oE '\./fonts/[A-Za-z0-9.-]+\.woff2' "$DEST/icons/tabler-icons.min.css" | sort -u)
+[ -n "$fonts" ] || { echo "no fonts referenced by tabler-icons.min.css" >&2; exit 1; }
+for f in $fonts; do cp "$I/$f" "$DEST/icons/fonts/"; done
+if grep -qE '\.(woff|ttf)[?")]' "$DEST/icons/tabler-icons.min.css"; then
+    echo "tabler-icons.min.css references woff/ttf fallbacks, which are not vendored" >&2
+    exit 1
+fi
 
 lib() { mkdir -p "$DEST/libs/$1"; shift_dir=$1; shift; for f in "$@"; do cp "$T/libs/$shift_dir/$f" "$DEST/libs/$shift_dir/"; done; }
 lib tom-select dist/js/tom-select.base.min.js dist/css/tom-select.bootstrap5.min.css
-lib dropzone dist/dropzone-min.js
 lib imask dist/imask.min.js
 lib autosize dist/autosize.min.js
 lib sortablejs Sortable.min.js

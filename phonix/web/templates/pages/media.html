@@ -1,6 +1,6 @@
 {# SPDX-FileCopyrightText: 2026 The PhonixPBX contributors | SPDX-License-Identifier: Apache-2.0 #}
 {% extends "base.html" %}
-{% from "macros/forms.html" import csrf, input, secret, select, form_errors, submit with context %}
+{% from "macros/forms.html" import csrf, dropzone, input, secret, select, form_errors, submit with context %}
 {% macro tab(name, label, icon_name) %}<li class="nav-item" role="presentation"><a href="#tab-{{ name }}" class="nav-link{% if active_tab == name %} active{% endif %}" data-bs-toggle="tab" role="tab">{{ icon(icon_name, "me-1") }}{{ label }}</a></li>{% endmacro %}
 {% block content %}
 <div class="row row-cards">
@@ -21,20 +21,17 @@
             <div class="col-lg-4">
               <h4>{{ _("Music on hold") }}</h4>
               <p class="text-secondary small">{{ _("All files form one playlist. Without uploads the bundled music is used.") }}</p>
-              <form action="/services/media/moh" class="dropzone" data-dropzone data-param="file" data-max-mb="64" data-accept="audio/*,.wav,.mp3,.ogg,.flac" data-target="#media-files"
-                    data-message="{{ _("Drop audio files here or click to upload") }}"></form>
+              {{ dropzone("/services/media/moh", _("Drop audio files here or click to upload"), "#media-files", accept="audio/*,.wav,.mp3,.ogg,.flac", max_mb=64, multiple=True) }}
             </div>
             <div class="col-lg-4">
               <h4>{{ _("Voicemail greeting") }}</h4>
               <p class="text-secondary small">{{ _('Played before callers leave a message (replaces the standard "unavailable" message).') }}</p>
-              <form action="/services/media/vm_greeting" class="dropzone" data-dropzone data-param="file" data-max-mb="16" data-accept="audio/*,.wav,.mp3,.ogg" data-target="#media-files"
-                    data-message="{{ _("Drop the greeting here or click to upload") }}"></form>
+              {{ dropzone("/services/media/vm_greeting", _("Drop the greeting here or click to upload"), "#media-files", accept="audio/*,.wav,.mp3,.ogg") }}
             </div>
             <div class="col-lg-4">
               <h4>{{ _("IVR announcement") }}</h4>
               <p class="text-secondary small">{{ _("Choose it in the IVR menu under Announcement.") }}</p>
-              <form action="/services/media/ivr_prompt" class="dropzone" data-dropzone data-param="file" data-max-mb="16" data-accept="audio/*,.wav,.mp3,.ogg,.flac" data-target="#media-files"
-                    data-message="{{ _("Drop audio files here or click to upload") }}"></form>
+              {{ dropzone("/services/media/ivr_prompt", _("Drop audio files here or click to upload"), "#media-files", accept="audio/*,.wav,.mp3,.ogg,.flac", multiple=True) }}
             </div>
           </div>
         </div>

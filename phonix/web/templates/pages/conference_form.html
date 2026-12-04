@@ -9,12 +9,12 @@
   <div class="card-body">
     {{ form_errors(errors) }}
     <div class="row">
-      <div class="col-md-4">{{ input("number", _("Number"), values, errors, required=True, attrs='inputmode="numeric" data-mask="digits"') }}</div>
+      <div class="col-md-4">{{ input("number", _("Number"), values, errors, required=True, attrs='inputmode="numeric" data-input-mask="digits"') }}</div>
       <div class="col-md-8">{{ input("name", _("Name"), values, errors, required=True) }}</div>
     </div>
     <div class="row">
-      <div class="col-md-6">{{ input("pin", _("PIN"), values, errors, attrs='inputmode="numeric" data-mask="digits"', help=_("Optional. Callers must enter it to join.")) }}</div>
-      <div class="col-md-6">{{ input("admin_pin", _("Admin PIN"), values, errors, attrs='inputmode="numeric" data-mask="digits"', help=_("Optional. Joins as moderator.")) }}</div>
+      <div class="col-md-6">{{ input("pin", _("PIN"), values, errors, attrs='inputmode="numeric" data-input-mask="digits"', help=_("Optional. Callers must enter it to join.")) }}</div>
+      <div class="col-md-6">{{ input("admin_pin", _("Admin PIN"), values, errors, attrs='inputmode="numeric" data-input-mask="digits"', help=_("Optional. Joins as moderator.")) }}</div>
     </div>
     <div class="row">
       <div class="col-md-6">{{ checkbox("public_access", _("Reachable from outside"), values, errors) }}</div>

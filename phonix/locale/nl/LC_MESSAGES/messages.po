@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: nl\n"
@@ -1496,6 +1496,10 @@ msgstr "Time-out voor functiecijfers (ms)"
 msgid "February"
 msgstr "Februari"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "Het bestand is te groot (max. {size})"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "Bestanden worden geconverteerd naar 8 kHz mono WAV."
 
@@ -2930,6 +2934,9 @@ msgstr "Herladen van de webserver mislukt: %(error)s"
 msgid "Remove day"
 msgstr "Dag verwijderen"
 
+msgid "Remove file"
+msgstr "Bestand verwijderen"
+
 msgid "Remove option"
 msgstr "Optie verwijderen"
 
@@ -3613,6 +3620,9 @@ msgstr ""
 msgid "This field is required"
 msgstr "Dit veld is verplicht"
 
+msgid "This file type is not allowed"
+msgstr "Dit bestandstype is niet toegestaan"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "Dit is geen PhonixPBX-configuratiebestand"
 
@@ -3851,6 +3861,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "Upload voltooid. Update wordt gestart ..."
 
+msgid "Upload failed"
+msgstr "Uploaden mislukt"
+
 msgid "Uploaded"
 msgstr "Geüpload"
 
@@ -3859,9 +3872,6 @@ msgstr "Geüploade audio"
 
 msgid "Uploaded files"
 msgstr "Geüploade bestanden"
-
-msgid "Uploading"
-msgstr "Bezig met uploaden:"
 
 msgid "Uptime"
 msgstr "Uptime"

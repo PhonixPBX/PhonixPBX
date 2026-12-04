@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: ja\n"
@@ -1459,6 +1459,10 @@ msgstr "機能コード入力のタイムアウト（ミリ秒）"
 msgid "February"
 msgstr "2月"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "ファイルが大きすぎます（最大 {size}）"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "ファイルは 8 kHz モノラル WAV に変換されます。"
 
@@ -2870,6 +2874,9 @@ msgstr "Web サーバーのリロードに失敗しました: %(error)s"
 msgid "Remove day"
 msgstr "日を削除"
 
+msgid "Remove file"
+msgstr "ファイルを削除"
+
 msgid "Remove option"
 msgstr "選択肢を削除"
 
@@ -3519,6 +3526,9 @@ msgstr "このシステムのすべての設定、ボイスメール、メディ
 msgid "This field is required"
 msgstr "この項目は必須です"
 
+msgid "This file type is not allowed"
+msgstr "このファイル形式は使用できません"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "PhonixPBX の設定ファイルではありません"
 
@@ -3750,6 +3760,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "アップロードが完了しました。アップデートを開始しています ..."
 
+msgid "Upload failed"
+msgstr "アップロードに失敗しました"
+
 msgid "Uploaded"
 msgstr "アップロード日時"
 
@@ -3758,9 +3771,6 @@ msgstr "アップロードした音声"
 
 msgid "Uploaded files"
 msgstr "アップロード済みファイル"
-
-msgid "Uploading"
-msgstr "アップロード中:"
 
 msgid "Uptime"
 msgstr "稼働時間"

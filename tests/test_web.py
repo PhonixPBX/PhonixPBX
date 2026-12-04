@@ -528,7 +528,8 @@ def test_firmware_upload_runs_install_job(client, monkeypatch, runtime, inline_i
     r = client.post("/system/firmware/upload", headers=headers, files=files)
     # the upload returns the job, which failed
     assert r.status_code == 200 and "Update rejected: Update signature is invalid" in r.text
-    assert "Update rejected" in client.get("/system/firmware/job").text
+    job = client.get("/system/firmware/job").text
+    assert "Update rejected" in job and "data-upload-again" in job  # the upload field comes back
     r = client.post("/system/firmware/upload", headers=headers, files=files)
     assert r.status_code == 200
     assert "9.9.9" in r.text and "Reboot into the new firmware" in r.text
@@ -539,8 +540,8 @@ def test_firmware_upload_runs_install_job(client, monkeypatch, runtime, inline_i
     assert not list(runtime.data_dir.glob("update*"))
     # the pending reboot stays on the page, the upload field too
     page = client.get("/system/firmware").text
-    assert "Reboot into the new firmware" in page and "data-dropzone" in page
-    assert 'data-uploading="Uploading"' in page  # the upload shows its progress
+    assert "Reboot into the new firmware" in page and 'data-bs-toggle="dropzone"' in page
+    assert 'data-processing="Upload complete. Starting the update ..."' in page and "data-hide-on-success" in page
     from phonix.core.models import AuditLog
 
     with session_scope() as s:
@@ -554,7 +555,7 @@ def test_firmware_job_running(client, runtime, inline_install):
     update.write_job("running", "verify", progress=40)
     page = client.get("/system/firmware").text
     assert 'hx-get="/system/firmware/job"' in page and 'aria-valuenow="40"' in page
-    assert "data-dropzone" not in page  # no second upload while one runs
+    assert 'data-bs-toggle="dropzone"' not in page  # no second upload while one runs
     update.write_job("running", "write")
     r = client.get("/system/firmware/job")
     assert "inactive system slot" in r.text and "progress-bar-indeterminate" in r.text
@@ -574,7 +575,7 @@ def test_firmware_job_interrupted(client, runtime, monkeypatch):
     job = update.read_job()
     assert job["state"] == "error" and job["interrupted"]
     r = client.get("/system/firmware/job")
-    assert "interrupted" in r.text and "hx-get" not in r.text
+    assert "interrupted" in r.text and "hx-get" not in r.text and "data-upload-again" in r.text
 
 
 def test_firmware_reboot_result(client, runtime, monkeypatch):

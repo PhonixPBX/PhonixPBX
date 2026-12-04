@@ -1,8 +1,8 @@
 /*
  * PhonixPBX UI glue (no inline scripts: the CSP only allows 'self').
  * - sends the CSRF token with every htmx request
- * - initialises Tabler-supported libraries (Tom Select, Autosize, IMask,
- *   Dropzone, SortableJS) and uPlot charts on page load and on htmx 4 swapped content
+ * - initialises Tabler-supported libraries (Tom Select, Autosize, IMask, SortableJS, Tabler's
+ *   dropzone) and uPlot charts on page load and on htmx 4 swapped content
  * - small helpers driven by data-* attributes
  */
 (function () {
@@ -66,6 +66,8 @@
 
     if (window.autosize) autosize(scope("textarea[data-autosize]"));
 
+    // named masks on data-input-mask: Tabler 1.8 starts its own pattern mask on every [data-mask],
+    // which reads only fixed patterns (no variable length, no regexp)
     if (window.IMask) {
       const masks = {
         digits: { mask: /^\d*$/ },
@@ -77,118 +79,36 @@
         port: { mask: Number, min: 1, max: 65535, scale: 0 },
         dialcode: { mask: /^[0-9*#]*$/ },
       };
-      scope("input[data-mask]").forEach((el) => {
+      scope("input[data-input-mask]").forEach((el) => {
         if (el._imask) return;
-        const def = masks[el.dataset.mask];
+        const def = masks[el.dataset.inputMask];
         if (def) el._imask = IMask(el, def);
       });
     }
 
-    if (window.Dropzone) {
-      Dropzone.autoDiscover = false;
-      // a <div data-dropzone data-url> can sit inside another form (forms cannot nest)
-      scope("form[data-dropzone], div[data-dropzone]").forEach((form) => {
-        if (form.dropzone) return;
-        const dz = new Dropzone(form, {
-          url: form.dataset.url || form.action,
-          paramName: form.dataset.param || "file",
-          maxFilesize: Number(form.dataset.maxMb || 512),
-          acceptedFiles: form.dataset.accept || null,
-          maxFiles: 1,
-          timeout: 0,
-          headers: { "X-CSRF-Token": csrf() },
-          dictDefaultMessage: form.dataset.message || "Drop a file here or click to upload",
-        });
-        // data-requires="#checkbox": uploads stay disabled until it is ticked
-        const gate = form.dataset.requires && document.querySelector(form.dataset.requires);
-        if (gate) {
-          const sync = () => {
-            if (gate.checked) dz.enable();
-            else dz.disable();
-            form.classList.toggle("opacity-50", !gate.checked);
-          };
-          gate.addEventListener("change", sync);
-          sync();
+    // Tabler's dropzone starts by itself on page load, not in content htmx swaps in
+    if (window.tabler && tabler.Dropzone) {
+      scope('[data-bs-toggle="dropzone"]').forEach((el) => {
+        tabler.Dropzone.getOrCreateInstance(el);
+        // data-requires="#checkbox": uploads stay disabled until it is ticked (Tabler dims the area)
+        const gate = el.dataset.requires && document.querySelector(el.dataset.requires);
+        const input = el.querySelector("input[type=file]");
+        if (gate && input && !el._gated) {
+          el._gated = () => (input.disabled = !gate.checked);
+          gate.addEventListener("change", el._gated);
+          el._gated();
         }
-        // data-uploading: a progress bar in the target while the bytes are sent (Dropzone's own
-        // preview needs dropzone.css, which is not vendored)
-        let bar = null;
-        dz.on("sending", (file) => {
-          const target = document.querySelector(form.dataset.target || "#upload-result");
-          if (!target || !form.dataset.uploading) return;
-          const note = document.createElement("div");
-          note.className = "alert alert-info mt-3 mb-0";
-          const head = document.createElement("div");
-          head.className = "d-flex align-items-center mb-2";
-          const label = document.createElement("strong");
-          label.className = "text-truncate";
-          label.textContent = `${form.dataset.uploading} ${file.name}`;
-          const percent = document.createElement("span");
-          percent.className = "ms-auto ps-2 text-secondary small";
-          percent.textContent = "0 %";
-          head.append(label, percent);
-          const progress = document.createElement("div");
-          progress.className = "progress progress-sm";
-          const fill = document.createElement("div");
-          fill.className = "progress-bar";
-          fill.setAttribute("role", "progressbar");
-          fill.style.width = "0%";
-          progress.append(fill);
-          note.append(head, progress);
-          target.replaceChildren(note);
-          bar = { fill, percent };
-        });
-        // the server answers only after it stored the file: say so once the bytes are sent
-        dz.on("uploadprogress", (file, progress) => {
-          const target = document.querySelector(form.dataset.target || "#upload-result");
-          if (bar && progress < 100) {
-            bar.fill.style.width = `${progress}%`;
-            bar.percent.textContent = `${Math.floor(progress)} %`;
-          }
-          if (progress >= 100 && target && form.dataset.processing && !target.dataset.processing) {
-            target.dataset.processing = "1";
-            const note = document.createElement("div");
-            note.className = "alert alert-info mt-3 mb-0 d-flex align-items-center";
-            note.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>';
-            note.append(form.dataset.processing);
-            target.replaceChildren(note);
-          }
-        });
-        dz.on("complete", () => {
-          const target = document.querySelector(form.dataset.target || "#upload-result");
-          if (target) delete target.dataset.processing;
-          bar = null;
-        });
-        dz.on("success", (file, response) => {
-          const target = document.querySelector(form.dataset.target || "#upload-result");
-          if (target) {
-            target.innerHTML = typeof response === "string" ? response : "";
-            if (window.htmx) htmx.process(target);
-            init(target);
-          }
-          if (form.dataset.reload) window.location.reload();
-          dz.removeAllFiles();
-          // data-hide-on-success: a one-shot upload (the result takes over, e.g. a running update)
-          if ("hideOnSuccess" in form.dataset) {
-            dz.disable();
-            form.classList.add("d-none");
-          }
-        });
-        dz.on("error", (file, message, xhr) => {
-          const target = document.querySelector(form.dataset.target || "#upload-result");
-          if (target && typeof message === "string" && message.trim().startsWith("<")) {
-            target.innerHTML = message;
-            dz.removeAllFiles();
-          } else if (target && form.dataset.uploading) {
-            // the preview with Dropzone's error is hidden: show it in the target
-            const note = document.createElement("div");
-            note.className = "alert alert-danger mt-3 mb-0";
-            note.textContent = typeof message === "string" ? message : (message && message.error) || String(message);
-            target.replaceChildren(note);
-            dz.removeAllFiles();
-          } else if (target && target.dataset.processing) {
-            target.replaceChildren(); // the error is shown on the file
-          }
+      });
+      // data-upload-again (e.g. a rejected update): show the upload field again that data-hide-on-success hid
+      scope("[data-upload-again]").forEach((marker) => {
+        document.querySelectorAll('[data-bs-toggle="dropzone"][data-hide-on-success].d-none').forEach((zone) => {
+          const target = document.querySelector(zone.dataset.target);
+          if (!target || !target.contains(marker)) return;
+          tabler.Dropzone.getInstance(zone)?.clear();
+          const input = zone.querySelector("input[type=file]");
+          if (input) input.disabled = false;
+          if (zone._gated) zone._gated();
+          zone.classList.remove("d-none");
         });
       });
     }
@@ -226,6 +146,9 @@
     if (window.tabler && tabler.Sortable) {
       root.querySelectorAll("[data-sortable]").forEach((el) => tabler.Sortable.getInstance(el)?.dispose());
     }
+    if (window.tabler && tabler.Dropzone) {
+      root.querySelectorAll('[data-bs-toggle="dropzone"]').forEach((el) => tabler.Dropzone.getInstance(el)?.dispose());
+    }
     root.querySelectorAll("select[data-tom]").forEach((el) => {
       if (el._sortable) {
         el._sortable.destroy();
@@ -243,6 +166,66 @@
       }
     });
   }
+
+  // ---- uploads (Tabler dropzone, macros/forms.html dropzone()) --------------------------
+  // the plugin opens the request and fires upload.bs.dropzone before it sends it
+  document.addEventListener("upload.bs.dropzone", (evt) => evt.xhr.setRequestHeader("X-CSRF-Token", csrf()));
+
+  const uploadTarget = (zone) => document.querySelector(zone.dataset.target || "#upload-result");
+
+  // data-processing: the server answers only after it handled the file (e.g. verified an update): say so
+  // once the bytes are sent
+  document.addEventListener("progress.bs.dropzone", (evt) => {
+    const zone = evt.target;
+    const target = uploadTarget(zone);
+    if (evt.progress < 100 || !zone.dataset.processing || !target || target.dataset.processing) return;
+    target.dataset.processing = "1";
+    const note = document.createElement("div");
+    note.className = "alert alert-info mt-3 mb-0 d-flex align-items-center";
+    note.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>';
+    note.append(zone.dataset.processing);
+    target.replaceChildren(note);
+  });
+
+  // the answer is HTML for data-target (the updated list, select, preview or running job)
+  document.addEventListener("uploaded.bs.dropzone", (evt) => {
+    const zone = evt.target;
+    const target = uploadTarget(zone);
+    // data-hide-on-success: a one-shot upload, the answer takes over (e.g. a running update); an answer
+    // with data-upload-again (the update was rejected) shows the field again
+    if ("hideOnSuccess" in zone.dataset) {
+      zone.querySelector("input[type=file]").disabled = true;
+      zone.classList.add("d-none");
+    }
+    if (target) {
+      delete target.dataset.processing;
+      target.innerHTML = evt.xhr.responseText;
+      if (window.htmx) htmx.process(target);
+      init(target);
+    }
+    // htmx does not see this request: pass on HX-Trigger (phonix:dirty refreshes the apply banner)
+    (evt.xhr.getResponseHeader("HX-Trigger") || "").split(",").forEach((name) => {
+      if (name.trim()) document.body.dispatchEvent(new CustomEvent(name.trim(), { bubbles: true }));
+    });
+  });
+
+  // a rejected file (422, 413) carries an alert: show its text on the file instead of "Upload failed"
+  document.addEventListener("failed.bs.dropzone", (evt) => {
+    const { xhr, file } = evt;
+    const target = uploadTarget(evt.target);
+    if (target && target.dataset.processing) {
+      delete target.dataset.processing;
+      target.replaceChildren();
+    }
+    if (xhr.status < 400 || !xhr.responseText) return;
+    const alert = new DOMParser().parseFromString(xhr.responseText, "text/html").querySelector(".alert");
+    const message = alert && alert.textContent.trim();
+    const item = Array.from(evt.target.querySelectorAll(".dropzone-item-error"))
+      .reverse()
+      .find((el) => el.querySelector(".dropzone-item-name")?.textContent === file.name);
+    const meta = item && item.querySelector(".dropzone-item-meta");
+    if (meta && message) meta.textContent = message;
+  });
 
   // ---- charts ---------------------------------------------------------------------
   // resolves a CSS colour (also var() and color-mix()) for the canvas, in the theme of el

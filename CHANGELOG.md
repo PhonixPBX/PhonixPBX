@@ -6,6 +6,25 @@ All notable changes to PhonixPBX are documented in this file. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The web interface is built on Tabler 1.8.1 and Tabler Icons 3.55.0. Success and warning colours are darker (the
+  pending changes banner is a deeper orange), text on coloured backgrounds has more contrast, and code blocks are
+  light in light mode.
+- Uploads list every file below the upload box with its size and progress: under *Services → Media*, in *Dialplan →
+  IVR Menus → Announcement*, the update file under *System → Firmware* and the backup and `config.xml` under *System →
+  Backup/Restore*. A file that cannot be used is marked with the reason, for example an unsupported audio format or a
+  rejected update, instead of an error replacing the file list or the result. Several music on hold files or IVR
+  announcements can be dropped at once.
+
+### Fixed
+
+- After an upload under *Services → Media* the pending changes banner did not appear until the page was reloaded.
+- After a rejected or interrupted update, *System → Firmware* shows the upload field again, so another file can be
+  uploaded without reloading the page.
+- After an update, the browser could keep using the cached style sheets and scripts of the previous version for up
+  to an hour, which could show missing icons. They are now reloaded whenever they change.
+
 ## [1.12.1] - 2026-11-30
 
 ### Security

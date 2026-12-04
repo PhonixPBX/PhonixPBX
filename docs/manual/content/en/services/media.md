@@ -7,6 +7,8 @@ description: "Music on hold, the voicemail greeting, IVR announcements, recordin
 
 New files come from one of three tabs: **Upload** (music on hold, voicemail greeting or IVR announcement), [**Record by phone**](#record) and [**Create from text**](#tts). Below them, the [list of all files](#files) is always shown.
 
+Each file you upload is listed below its box with its size and a progress bar. A file that cannot be used, for example because of its type, its size or its audio format, is marked in red with the reason. The **×** only removes the entry from this list, not an uploaded file.
+
 Uploading or deleting music on hold or the voicemail greeting has to be applied before callers hear the change, see [Applying changes]({{< relref "/getting-started/_index.md#apply" >}}).
 
 ## Music on hold {#moh}

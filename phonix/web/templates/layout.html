@@ -8,25 +8,24 @@
   <meta name="htmx-config" content='{"defaultTimeout": 120000}'>
   <title>{% block title %}{% if active_item %}{{ _(active_item.title) }} · {% endif %}PhonixPBX{% endblock %}</title>
   <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/vendor/tabler/tabler.min.css">
-  <link rel="stylesheet" href="/static/vendor/tabler/tabler-vendors.min.css">
-  <link rel="stylesheet" href="/static/vendor/icons/tabler-icons.min.css">
-  <link rel="stylesheet" href="/static/vendor/libs/tom-select/tom-select.bootstrap5.min.css">
-  <link rel="stylesheet" href="/static/vendor/uplot/uPlot.min.css">
+  <link rel="stylesheet" href="{{ asset('vendor/tabler/tabler.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/tabler/tabler-vendors.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/icons/tabler-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/libs/tom-select/tom-select.bootstrap5.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/uplot/uPlot.min.css') }}">
   <link rel="stylesheet" href="{{ asset('phonix.css') }}">
-  <script src="/static/vendor/tabler/tabler-theme.min.js"></script>
+  <script src="{{ asset('vendor/tabler/tabler-theme.min.js') }}"></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
 {% block body %}{% endblock %}
-<script src="/static/vendor/libs/sortablejs/Sortable.min.js" defer></script>
-<script src="/static/vendor/tabler/tabler.min.js" defer></script>
-<script src="/static/vendor/htmx/htmx.min.js" defer></script>
-<script src="/static/vendor/htmx/hx-sse.min.js" defer></script>
-<script src="/static/vendor/libs/tom-select/tom-select.base.min.js" defer></script>
-<script src="/static/vendor/libs/autosize/autosize.min.js" defer></script>
-<script src="/static/vendor/libs/imask/imask.min.js" defer></script>
-<script src="/static/vendor/libs/dropzone/dropzone-min.js" defer></script>
-<script src="/static/vendor/uplot/uPlot.iife.min.js" defer></script>
+<script src="{{ asset('vendor/libs/sortablejs/Sortable.min.js') }}" defer></script>
+<script src="{{ asset('vendor/tabler/tabler.min.js') }}" defer></script>
+<script src="{{ asset('vendor/htmx/htmx.min.js') }}" defer></script>
+<script src="{{ asset('vendor/htmx/hx-sse.min.js') }}" defer></script>
+<script src="{{ asset('vendor/libs/tom-select/tom-select.base.min.js') }}" defer></script>
+<script src="{{ asset('vendor/libs/autosize/autosize.min.js') }}" defer></script>
+<script src="{{ asset('vendor/libs/imask/imask.min.js') }}" defer></script>
+<script src="{{ asset('vendor/uplot/uPlot.iife.min.js') }}" defer></script>
 <script src="{{ asset('phonix.js') }}" defer></script>
 </body>
 </html>

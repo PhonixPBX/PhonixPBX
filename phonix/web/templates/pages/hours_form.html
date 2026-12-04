@@ -52,7 +52,7 @@
     <span aria-hidden="true">–</span>
     <input type="date" class="form-control hours-special-date" name="sp_end_{{ idx }}" value="{{ sp.end or '' if sp else '' }}" aria-label="{{ _("Last day") }}" title="{{ _("Last day") }}">
     <label class="form-check mb-0 text-nowrap" data-show-if-filled=".hours-special-date"{% if not (sp and sp.start and sp.end) %} hidden{% endif %}><input class="form-check-input" type="checkbox" name="sp_yearly_{{ idx }}" value="true" {% if sp and sp.yearly %}checked{% endif %}><span class="form-check-label">{{ _("every year") }}</span></label>
-    <input class="form-control hours-special-code" name="sp_code_{{ idx }}" value="{{ sp.feature_code or '' if sp else '' }}" placeholder="{{ _("Code, e.g. *32") }}" aria-label="{{ _("Feature code") }}" inputmode="tel" data-mask="dialcode">
+    <input class="form-control hours-special-code" name="sp_code_{{ idx }}" value="{{ sp.feature_code or '' if sp else '' }}" placeholder="{{ _("Code, e.g. *32") }}" aria-label="{{ _("Feature code") }}" inputmode="tel" data-input-mask="dialcode">
   </div>
   {% if row_errors %}<div class="invalid-feedback d-block hours-special-error">{{ row_errors | join(" ") }}</div>{% endif %}
 </div>
@@ -92,7 +92,7 @@
           <div class="col-md-6">{{ input("description", _("Description"), values, errors) }}</div>
           <div class="col-md-6">{{ dest_select("open_dest", _("When open"), dest_value(values.open_dest_type, values.open_dest_id) if values.open_dest_type else "", choices, errors) }}</div>
           <div class="col-md-6">{{ dest_select("closed_dest", _("When closed"), dest_value(values.closed_dest_type, values.closed_dest_id) if values.closed_dest_type else "hangup", choices, errors) }}</div>
-          <div class="col-md-6">{{ input("feature_code", _("Feature code"), values, errors, placeholder="*31", attrs='inputmode="tel" data-mask="dialcode"', help=_("Optional. Dialled on an internal phone, it switches to the opposite state until the next change, at midnight at the latest; dialled again, it returns to “Automatic”. It also ends a permanent mode set here. A phone key (BLF) on this code shows the state: lit means closed.")) }}</div>
+          <div class="col-md-6">{{ input("feature_code", _("Feature code"), values, errors, placeholder="*31", attrs='inputmode="tel" data-input-mask="dialcode"', help=_("Optional. Dialled on an internal phone, it switches to the opposite state until the next change, at midnight at the latest; dialled again, it returns to “Automatic”. It also ends a permanent mode set here. A phone key (BLF) on this code shows the state: lit means closed.")) }}</div>
         </div>
       </div>
 

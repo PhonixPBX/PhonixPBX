@@ -14,9 +14,9 @@
       <div class="col-md-8">{{ radios("mode", _("Configuration"), values, errors, [("dhcp", "DHCP"), ("static", _("Static"))]) }}</div>
     </div>
     <div class="row" data-show-if="mode=static">
-      <div class="col-md-4">{{ input("address", _("IP address"), values, errors, attrs='data-mask="ipv4"') }}</div>
+      <div class="col-md-4">{{ input("address", _("IP address"), values, errors, attrs='data-input-mask="ipv4"') }}</div>
       <div class="col-md-2">{{ input("prefix", _("Prefix"), values, errors, type="number", attrs='min="1" max="32"', help="24 = 255.255.255.0") }}</div>
-      <div class="col-md-6">{{ input("gateway", _("Gateway"), values, errors, attrs='data-mask="ipv4"') }}</div>
+      <div class="col-md-6">{{ input("gateway", _("Gateway"), values, errors, attrs='data-input-mask="ipv4"') }}</div>
     </div>
     <div class="row">
       <div class="col-md-6">{{ textarea("dns_servers", _("DNS servers"), values, errors, rows=2, help=_("One per line. With DHCP leave empty to use the servers from the DHCP server.")) }}</div>
@@ -26,7 +26,7 @@
     <p class="text-secondary">{{ _("Needed when providers or remote phones reach this PBX through a NAT router.") }}</p>
     {{ radios("topology", _("Topology"), values, errors, [("public", _("Public address / no NAT")), ("natstatic", _("NAT, static public IP")), ("natdynamichost", _("NAT, dynamic IP (hostname)"))]) }}
     <div class="row">
-      <div class="col-md-6" data-show-if="topology=natstatic">{{ input("external_address", _("Public IP address"), values, errors, attrs='data-mask="ipv4"') }}</div>
+      <div class="col-md-6" data-show-if="topology=natstatic">{{ input("external_address", _("Public IP address"), values, errors, attrs='data-input-mask="ipv4"') }}</div>
       <div class="col-md-6" data-show-if="topology=natdynamichost">{{ input("external_hostname", _("Public hostname"), values, errors, help=_("E.g. a DynDNS name.")) }}</div>
     </div>
     <div class="alert alert-warning mt-3 mb-0">{{ _("Changing the address interrupts the connection. Open the new address after applying.") }}</div>

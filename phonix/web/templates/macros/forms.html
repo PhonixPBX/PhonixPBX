@@ -116,6 +116,27 @@
 {% endif %}
 {% endmacro %}
 
+{# Tabler's dropzone: every file is posted on its own (field "file") to `url`; phonix.js puts the
+   HTML answer into `target`. The input has no name, so a surrounding form never submits it.
+   `requires`: selector of a checkbox that has to be ticked first; `processing`: note shown in `target`
+   once the bytes are sent and the server is still working; `hide_on_success`: a one-shot upload
+   (the answer takes over, e.g. a running update). #}
+{% macro dropzone(url, title, target, accept="", max_mb=16, multiple=False, requires=None, processing=None, hide_on_success=False) %}
+<div class="dropzone" data-bs-toggle="dropzone" data-bs-url="{{ url }}" data-bs-param-name="file"
+     data-bs-max-size="{{ max_mb * 1024 * 1024 }}" data-target="{{ target }}"
+     {%- if requires %} data-requires="{{ requires }}"{% endif %}
+     {%- if processing %} data-processing="{{ processing }}"{% endif %}
+     {%- if hide_on_success %} data-hide-on-success{% endif %}
+     data-bs-text-failed="{{ _("Upload failed") }}" data-bs-text-invalid-type="{{ _("This file type is not allowed") }}"
+     data-bs-text-too-large="{{ _("File is too large (max {size})") }}" data-bs-text-remove="{{ _("Remove file") }}">
+  <label class="dropzone-area">
+    <input class="dropzone-input" type="file"{% if accept %} accept="{{ accept }}"{% endif %}{% if multiple %} multiple{% endif %}>
+    {{ icon("upload", "fs-1 mb-1") }}
+    <span class="dropzone-title">{{ title }}</span>
+  </label>
+</div>
+{% endmacro %}
+
 {# `stay`: label of a second button that saves and returns to the form (the route checks the `stay` field) #}
 {% macro submit(label=None, cancel=None, stay=None) %}
 <div class="card-footer text-end">

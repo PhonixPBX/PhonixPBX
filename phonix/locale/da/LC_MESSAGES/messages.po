@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: da\n"
@@ -1493,6 +1493,10 @@ msgstr "Timeout for funktionscifre (ms)"
 msgid "February"
 msgstr "Februar"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "Filen er for stor (maks. {size})"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "Filer konverteres til 8 kHz mono WAV."
 
@@ -2616,8 +2620,8 @@ msgid ""
 "Pattern %(pattern)s is also used by %(name)s, and phone %(phone)s may use both providers. Block one of them on the "
 "phone first."
 msgstr ""
-"Opkaldsmønsteret %(pattern)s bruges også af %(name)s, og telefonen %(phone)s må bruge begge udbydere. Bloker først en "
-"af dem på telefonen."
+"Opkaldsmønsteret %(pattern)s bruges også af %(name)s, og telefonen %(phone)s må bruge begge udbydere. Bloker først en"
+" af dem på telefonen."
 
 msgid "Pending changes"
 msgstr "Ventende ændringer"
@@ -2925,6 +2929,9 @@ msgstr "Genindlæsning af webserveren mislykkedes: %(error)s"
 
 msgid "Remove day"
 msgstr "Fjern dag"
+
+msgid "Remove file"
+msgstr "Fjern fil"
 
 msgid "Remove option"
 msgstr "Fjern valgmulighed"
@@ -3607,6 +3614,9 @@ msgstr ""
 msgid "This field is required"
 msgstr "Dette felt er påkrævet"
 
+msgid "This file type is not allowed"
+msgstr "Denne filtype er ikke tilladt"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "Dette er ikke en PhonixPBX-konfigurationsfil"
 
@@ -3842,6 +3852,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "Upload fuldført. Starter opdateringen ..."
 
+msgid "Upload failed"
+msgstr "Upload mislykkedes"
+
 msgid "Uploaded"
 msgstr "Uploadet"
 
@@ -3850,9 +3863,6 @@ msgstr "Uploadet lyd"
 
 msgid "Uploaded files"
 msgstr "Uploadede filer"
-
-msgid "Uploading"
-msgstr "Uploader:"
 
 msgid "Uptime"
 msgstr "Oppetid"

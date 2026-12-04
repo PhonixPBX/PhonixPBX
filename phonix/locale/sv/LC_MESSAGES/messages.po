@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: sv\n"
@@ -1493,6 +1493,10 @@ msgstr "Tidsgräns för funktionssiffror (ms)"
 msgid "February"
 msgstr "Februari"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "Filen är för stor (max. {size})"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "Filerna konverteras till 8 kHz mono-WAV."
 
@@ -2929,6 +2933,9 @@ msgstr "Det gick inte att ladda om webbservern: %(error)s"
 msgid "Remove day"
 msgstr "Ta bort dag"
 
+msgid "Remove file"
+msgstr "Ta bort fil"
+
 msgid "Remove option"
 msgstr "Ta bort alternativ"
 
@@ -3608,6 +3615,9 @@ msgstr ""
 msgid "This field is required"
 msgstr "Fältet är obligatoriskt"
 
+msgid "This file type is not allowed"
+msgstr "Den här filtypen är inte tillåten"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "Det här är ingen PhonixPBX-konfigurationsfil"
 
@@ -3843,6 +3853,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "Uppladdningen är klar. Startar uppdateringen ..."
 
+msgid "Upload failed"
+msgstr "Uppladdningen misslyckades"
+
 msgid "Uploaded"
 msgstr "Uppladdad"
 
@@ -3851,9 +3864,6 @@ msgstr "Uppladdat ljud"
 
 msgid "Uploaded files"
 msgstr "Uppladdade filer"
-
-msgid "Uploading"
-msgstr "Laddar upp:"
 
 msgid "Uptime"
 msgstr "Drifttid"

@@ -25,7 +25,7 @@
     <div class="tab-content">
       <div class="tab-pane active show" id="tab-general" role="tabpanel">
         <div class="row">
-          <div class="col-md-4">{{ input("extension", _("Number"), values, errors, required=True, attrs='inputmode="numeric" data-mask="digits"', help=(_("The number used to dial this phone and the SIP/IAX username.") if tech != "external" else _("The number used to dial this phone."))) }}</div>
+          <div class="col-md-4">{{ input("extension", _("Number"), values, errors, required=True, attrs='inputmode="numeric" data-input-mask="digits"', help=(_("The number used to dial this phone and the SIP/IAX username.") if tech != "external" else _("The number used to dial this phone."))) }}</div>
           <div class="col-md-8">{{ input("callerid", _("Caller ID name"), values, errors, required=True, help=_("Name shown to called parties.")) }}</div>
         </div>
         {% if tech == "external" %}
@@ -50,7 +50,7 @@
       <div class="tab-pane" id="tab-voicemail" role="tabpanel">
         {{ checkbox("vm_enabled", _("Enable voicemail"), values, errors, help=_("Unanswered or busy calls go to voicemail. Dial 000086 (0000VM) to listen to messages.")) }}
         <div class="row" data-show-if="vm_enabled=true">
-          <div class="col-md-4">{{ input("vm_pin", _("Voicemail PIN"), values, errors, attrs='inputmode="numeric" data-mask="digits"') }}</div>
+          <div class="col-md-4">{{ input("vm_pin", _("Voicemail PIN"), values, errors, attrs='inputmode="numeric" data-input-mask="digits"') }}</div>
           <div class="col-md-8">{{ input("vm_email", _("Send voicemail to e-mail"), values, errors, type="email", help=_("Requires e-mail notifications (Services &gt; Notifications).")) }}</div>
         </div>
         <hr>

@@ -1,5 +1,5 @@
 /*
- * PhonixPBX branding on top of Tabler 1.6.1.
+ * PhonixPBX branding on top of Tabler 1.8.
  * Colours come from the legacy usr/www/gui.css:
  *   #435370 header/primary   #687BA4 accent   #D9DEE8 light info
  *   #9D9D9D navigation grey  #A12A2A / #FFD9D1 errors   #0000CC links   #777777 muted
@@ -31,7 +31,6 @@
   --tblr-danger: var(--phonix-error);
   --tblr-danger-rgb: 161, 42, 42;
   --tblr-link-color: var(--phonix-link);
-  --tblr-link-color-rgb: 0, 0, 204;
   --tblr-link-hover-color: #000099;
   --tblr-secondary-color: var(--phonix-muted);
 
@@ -57,7 +56,6 @@
   --tblr-primary-rgb: 109, 130, 171;
   --tblr-primary-lt: rgba(104, 123, 164, 0.18);
   --tblr-link-color: #8fa6ff;
-  --tblr-link-color-rgb: 143, 166, 255;
   --tblr-link-hover-color: #b7c6ff;
   --tblr-danger: #e05d5d;
   --tblr-danger-rgb: 224, 93, 93;
@@ -462,8 +460,8 @@
   .hours-holiday-name { grid-column: 1 / -1; grid-row: 2; }
 }
 
-/* uploads with data-uploading show their progress in the result area (dropzone.css is not vendored) */
-.dropzone[data-uploading] .dz-preview { display: none; }
+/* Tabler dropzone: the server's reason for a rejected file can be long - give it its own line */
+.dropzone-item-error .dropzone-item-meta { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
 
 @media print {
   .phonix-sidebar, .phonix-sticky, .footer { display: none !important; }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PhonixPBX VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-07 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 12:09+0100\n"
 "PO-Revision-Date: 2026-10-12 21:37+0200\n"
 "Last-Translator: PhonixPBX contributors\n"
 "Language: ru\n"
@@ -1512,6 +1512,10 @@ msgstr "Тайм-аут ввода цифр сервисного кода (мс)
 msgid "February"
 msgstr "Февраль"
 
+#, python-brace-format
+msgid "File is too large (max {size})"
+msgstr "Файл слишком большой (макс. {size})"
+
 msgid "Files are converted to 8 kHz mono WAV."
 msgstr "Файлы преобразуются в WAV 8 кГц моно."
 
@@ -2947,6 +2951,9 @@ msgstr "Не удалось перезагрузить веб-сервер: %(er
 msgid "Remove day"
 msgstr "Удалить день"
 
+msgid "Remove file"
+msgstr "Удалить файл"
+
 msgid "Remove option"
 msgstr "Удалить вариант"
 
@@ -3626,6 +3633,9 @@ msgstr ""
 msgid "This field is required"
 msgstr "Это поле обязательно"
 
+msgid "This file type is not allowed"
+msgstr "Этот тип файла не допускается"
+
 msgid "This is not a PhonixPBX configuration file"
 msgstr "Это не файл конфигурации PhonixPBX"
 
@@ -3865,6 +3875,9 @@ msgstr ""
 msgid "Upload complete. Starting the update ..."
 msgstr "Загрузка завершена. Запуск обновления ..."
 
+msgid "Upload failed"
+msgstr "Ошибка загрузки"
+
 msgid "Uploaded"
 msgstr "Загружено"
 
@@ -3873,9 +3886,6 @@ msgstr "Загруженное аудио"
 
 msgid "Uploaded files"
 msgstr "Загруженные файлы"
-
-msgid "Uploading"
-msgstr "Загрузка:"
 
 msgid "Uptime"
 msgstr "Время работы"
