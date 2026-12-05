@@ -31,7 +31,7 @@ Upload IVR announcements on the **Upload** tab or directly in the menu editor un
 
 ## Record by phone {#record}
 
-Instead of uploading a file you can speak an IVR announcement or the voicemail greeting into a phone. On the **Record by phone** tab choose what to **Record** (for an IVR announcement also its **Name**) and the phone under **Ring phone**, then click **Call me**:
+Instead of uploading a file you can speak an IVR announcement or the voicemail greeting into a phone. On the **Record by phone** tab choose what to **Record** (for an IVR announcement also its **Name**) and the phone under **Ring phone** (type its number or name to search), then click **Call me**:
 
 1. The PBX calls the phone. Answer it and speak the text after the tone.
 2. Press `#` to end the recording. The phone plays it back.
@@ -45,7 +45,7 @@ Only SIP and IAX phones can be rung. The instructions on the phone are played in
 
 A text-to-speech server can speak an IVR announcement or the voicemail greeting for you. Set up the server first under [Text-to-speech server](#tts-server), at the bottom of the same tab.
 
-On the **Create from text** tab choose what to **Create** (for an IVR announcement also its **Name**), a **Voice** and the **Speed**, and type the **Text** (up to 2000 characters). **Listen** plays the result in the browser without storing it; **Create** stores it like an uploaded file. A new voicemail greeting replaces the old one and has to be applied.
+On the **Create from text** tab choose what to **Create** (for an IVR announcement also its **Name**), a **Voice** (from the list, or type the name of another voice of the server) and the **Speed**, and type the **Text** (up to 2000 characters). **Listen** plays the result in the browser without storing it; **Create** stores it like an uploaded file. A new voicemail greeting replaces the old one and has to be applied.
 
 > The text is sent to the text-to-speech server. Use a server you trust, ideally one in your own network.
 

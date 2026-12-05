@@ -68,7 +68,7 @@ Die CA prüft einen TXT-Eintrag, den `lego` über die API Ihres DNS-Providers an
 
 | Feld | Bedeutung |
 |---|---|
-| DNS-Provider | Der Anbieter, der die DNS-Zone Ihrer Domain betreibt. Eingebaut sind Azure DNS, Cloudflare, deSEC, DigitalOcean, DuckDNS, Gandi LiveDNS, GoDaddy, Hetzner, Hurricane Electric, Infomaniak, INWX, IONOS, Linode / Akamai, Namecheap, netcup, OVH, Porkbun, Dynamisches Update nach RFC 2136 (BIND, Knot, ...) und Amazon Route 53. Nach der Auswahl zeigt die Seite die Felder für seine Zugangsdaten. |
+| DNS-Provider | Der Anbieter, der die DNS-Zone Ihrer Domain betreibt, aus einer durchsuchbaren Liste gewählt. Eingebaut sind Azure DNS, Cloudflare, deSEC, DigitalOcean, DuckDNS, Gandi LiveDNS, GoDaddy, Hetzner, Hurricane Electric, Infomaniak, INWX, IONOS, Linode / Akamai, Namecheap, netcup, OVH, Porkbun, Dynamisches Update nach RFC 2136 (BIND, Knot, ...) und Amazon Route 53. Nach der Auswahl zeigt die Seite die Felder für seine Zugangsdaten. |
 | Felder für Zugangsdaten | API-Token, Schlüssel oder Ähnliches, je nach Anbieter. Felder mit *(optional)* dürfen leer bleiben. Gespeicherte Geheimnisse werden nicht angezeigt; lassen Sie ein Feld leer, um den Wert beizubehalten. |
 | lego-Provider-Code | Bei *Anderer lego-Provider ...*: der Code eines beliebigen von lego unterstützten Anbieters, z. B. `powerdns`. Siehe die Liste der lego-DNS-Provider. |
 | Zugangsdaten | Bei *Anderer lego-Provider ...*: die Umgebungsvariablen für diesen Anbieter laut lego-Dokumentation, `NAME=Wert` pro Zeile. Gespeicherte Werte werden nicht angezeigt; schreiben Sie `NAME=`, um einen gespeicherten Wert beizubehalten. |

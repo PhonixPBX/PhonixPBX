@@ -60,7 +60,7 @@
               </div>
               <div class="col-sm-6 mb-3">
                 <label class="form-label" for="rec-ext">{{ _("Ring phone") }}</label>
-                <select class="form-select" id="rec-ext" name="extension" form="ivr-record">{% for p in test_phones %}<option value="{{ p.extension }}">{{ p.extension }} – {{ p.callerid }}</option>{% endfor %}</select>
+                <select class="form-select" id="rec-ext" name="extension" form="ivr-record" data-tom>{% for p in test_phones %}<option value="{{ p.extension }}">{{ p.extension }} – {{ p.callerid }}</option>{% endfor %}</select>
               </div>
             </div>
             <button type="submit" class="btn" id="ivr-record-call" form="ivr-record">{{ icon("microphone") }}{{ _("Call me") }}</button>
@@ -149,7 +149,7 @@
             {% if phone_opts %}
             <div class="mb-3">
               <label class="form-label" for="test-ext">{{ _("Ring phone") }}</label>
-              <select class="form-select" id="test-ext" name="extension" form="ivr-test">{% for value, text in phone_opts %}<option value="{{ value }}">{{ text }}</option>{% endfor %}</select>
+              <select class="form-select" id="test-ext" name="extension" form="ivr-test" data-tom>{% for value, text in phone_opts %}<option value="{{ value }}">{{ text }}</option>{% endfor %}</select>
             </div>
             <button type="submit" class="btn btn-primary" id="ivr-test-call" form="ivr-test">{{ icon("phone-call") }}{{ _("Call me") }}</button>
             {% else %}

@@ -44,16 +44,16 @@ Der Reiter **Allgemein** enthält den Namen und wie das Menü erreicht wird.
 
 Die Ansage wird abgespielt, wenn der Anruf das Menü erreicht. Anrufer können schon während der Ansage eine Taste drücken. Wählen Sie die **Quelle**:
 
-- **Hochgeladene Audiodatei**: Wählen Sie unter **Ansage** eine Datei aus oder ziehen Sie eine Audiodatei (WAV, MP3, OGG oder FLAC, bis 16 MB) auf das Upload-Feld. Die Datei wird in 8 kHz Mono umgewandelt, das Format für Telefonie, und lässt sich im Browser anhören. Hochgeladene Ansagen erscheinen auch unter [*Dienste → Medien*]({{< relref "/services/media.md" >}}).
+- **Hochgeladene Audiodatei**: Wählen Sie unter **Ansage** eine Datei aus (Tippen durchsucht die Liste nach dem Namen) oder ziehen Sie eine Audiodatei (WAV, MP3, OGG oder FLAC, bis 16 MB) auf das Upload-Feld. Die Datei wird in 8 kHz Mono umgewandelt, das Format für Telefonie, und lässt sich im Browser anhören. Hochgeladene Ansagen erscheinen auch unter [*Dienste → Medien*]({{< relref "/services/media.md" >}}).
 - **Integrierter Sound**: ein Asterisk-Sound in der Ansagesprache des Systems, zum Beispiel `welcome`. Sie können auch den Namen eines anderen installierten Sounds eingeben.
 
 > Kann das System andere Formate nicht umwandeln, werden nur PCM-WAV-Dateien angenommen; die Fehlermeldung zeigt, wie Sie eine Datei mit `sox` umwandeln.
 
-Mit **Per Telefon aufnehmen** sprechen Sie die Ansage stattdessen in ein Telefon: Geben Sie einen **Namen** ein, wählen Sie unter **Telefon klingeln lassen** das Telefon und klicken Sie auf **Mich anrufen**. Nehmen Sie den Anruf an, sprechen Sie nach dem Signalton, drücken Sie `#` und dann `1` zum Speichern; die neue Aufnahme ist sofort unter **Ansage** ausgewählt. Die Schritte sind unter [*Dienste → Medien*]({{< relref "/services/media.md#record" >}}) beschrieben.
+Mit **Per Telefon aufnehmen** sprechen Sie die Ansage stattdessen in ein Telefon: Geben Sie einen **Namen** ein, wählen Sie unter **Telefon klingeln lassen** das Telefon (Tippen der Nummer oder des Namens durchsucht die Liste) und klicken Sie auf **Mich anrufen**. Nehmen Sie den Anruf an, sprechen Sie nach dem Signalton, drücken Sie `#` und dann `1` zum Speichern; die neue Aufnahme ist sofort unter **Ansage** ausgewählt. Die Schritte sind unter [*Dienste → Medien*]({{< relref "/services/media.md#record" >}}) beschrieben.
 
 Der **Aufnahmetext** hilft Ihnen, eine passende Ansage aufzunehmen. **Aus Optionen erstellen** füllt ihn aus den Tastenoptionen in ihrer Reihenfolge, in der Ansagesprache des Systems, etwa „Für Vertrieb drücken Sie 1. Für Support drücken Sie 2.“. Passen Sie den Text bei Bedarf an, **kopieren** Sie ihn, nehmen Sie ihn mit einer beliebigen Aufnahme-App auf und laden Sie die Datei hoch. Der Text selbst wird nie abgespielt.
 
-Ist ein [Text-to-Speech-Server]({{< relref "/services/media.md#tts-server" >}}) eingerichtet, spricht **Aus Text erzeugen** den Aufnahmetext stattdessen: Wählen Sie eine **Stimme**, prüfen Sie das Ergebnis mit **Anhören** und klicken Sie auf **Ansage erzeugen**. Die Ansage erhält den Namen des Menüs und ist sofort unter **Hochgeladene Audiodatei** ausgewählt; speichern Sie das Menü und übernehmen Sie die Änderungen.
+Ist ein [Text-to-Speech-Server]({{< relref "/services/media.md#tts-server" >}}) eingerichtet, spricht **Aus Text erzeugen** den Aufnahmetext stattdessen: Wählen Sie eine **Stimme** aus der Liste oder tippen Sie den Namen einer anderen Stimme des Servers ein, prüfen Sie das Ergebnis mit **Anhören** und klicken Sie auf **Ansage erzeugen**. Die Ansage erhält den Namen des Menüs und ist sofort unter **Hochgeladene Audiodatei** ausgewählt; speichern Sie das Menü und übernehmen Sie die Änderungen.
 
 ### Tasten {#keys}
 
@@ -91,7 +91,7 @@ Den Reiter **Anrufablauf & Test** gibt es erst, wenn das Menü gespeichert ist.
 
 #### Testanruf {#test-call}
 
-**Testanruf** lässt ein Telefon klingeln und verbindet es nach dem Abheben mit dem Menü, als hätte das Telefon das Menü gewählt. Wählen Sie das Telefon unter **Telefon klingeln lassen** und klicken Sie auf **Mich anrufen**. Zur Auswahl stehen nur aktivierte SIP- und IAX-Telefone.
+**Testanruf** lässt ein Telefon klingeln und verbindet es nach dem Abheben mit dem Menü, als hätte das Telefon das Menü gewählt. Wählen Sie das Telefon unter **Telefon klingeln lassen** (Tippen der Nummer oder des Namens durchsucht die Liste) und klicken Sie auf **Mich anrufen**. Zur Auswahl stehen nur aktivierte SIP- und IAX-Telefone.
 
 Der Testanruf verwendet das Menü **in der zuletzt übernommenen Fassung**: Übernehmen Sie Ihre Änderungen vorher.
 

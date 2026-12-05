@@ -16,6 +16,9 @@ All notable changes to PhonixPBX are documented in this file. The format follows
   Backup/Restore*. A file that cannot be used is marked with the reason, for example an unsupported audio format or a
   rejected update, instead of an error replacing the file list or the result. Several music on hold files or IVR
   announcements can be dropped at once.
+- More choice fields can be searched by typing: the *DNS provider* under *Advanced → Certificate*, the phone under
+  *Ring phone* (*Services → Media* and the IVR editor) and the uploaded file under *Announcement* in the IVR editor.
+  The text-to-speech *Voice* also accepts the name of a voice that is not in the list.
 
 ### Fixed
 

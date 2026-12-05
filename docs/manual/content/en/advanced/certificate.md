@@ -68,7 +68,7 @@ The CA checks a TXT record that `lego` creates through the API of your DNS provi
 
 | Field | Meaning |
 |---|---|
-| DNS provider | The provider that hosts the DNS zone of your domain. Built in are Azure DNS, Cloudflare, deSEC, DigitalOcean, DuckDNS, Gandi LiveDNS, GoDaddy, Hetzner, Hurricane Electric, Infomaniak, INWX, IONOS, Linode / Akamai, Namecheap, netcup, OVH, Porkbun, RFC 2136 dynamic update (BIND, Knot, ...) and Amazon Route 53. After choosing one, the page shows its credential fields. |
+| DNS provider | The provider that hosts the DNS zone of your domain, chosen from a searchable list. Built in are Azure DNS, Cloudflare, deSEC, DigitalOcean, DuckDNS, Gandi LiveDNS, GoDaddy, Hetzner, Hurricane Electric, Infomaniak, INWX, IONOS, Linode / Akamai, Namecheap, netcup, OVH, Porkbun, RFC 2136 dynamic update (BIND, Knot, ...) and Amazon Route 53. After choosing one, the page shows its credential fields. |
 | Credential fields | API token, key or similar, depending on the provider. Fields marked *(optional)* may stay empty. Stored secrets are not shown; leave a field empty to keep it. |
 | lego provider code | With *Other lego provider ...*: the code of any provider supported by lego, e.g. `powerdns`. See the lego DNS provider list. |
 | Credentials | With *Other lego provider ...*: the environment variables for that provider, `NAME=value` per line, as documented by lego. Stored values are not shown; write `NAME=` to keep a stored value. |

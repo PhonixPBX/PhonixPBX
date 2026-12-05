@@ -47,7 +47,7 @@
             <div class="row">
               <div class="col-md-4">{{ select("kind", _("Record"), rec_values, {}, kind_opts) }}</div>
               <div class="col-md-4" data-show-if="kind=ivr_prompt">{{ input("name", _("Name"), rec_values, {}, placeholder=_("e.g. welcome")) }}</div>
-              <div class="col-md-4">{{ select("extension", _("Ring phone"), rec_values, {}, phone_opts) }}</div>
+              <div class="col-md-4">{{ select("extension", _("Ring phone"), rec_values, {}, phone_opts, tom=True) }}</div>
             </div>
             <button type="submit" class="btn btn-primary">{{ icon("phone-call") }}{{ _("Call me") }}</button>
           </form>

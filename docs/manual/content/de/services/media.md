@@ -31,7 +31,7 @@ IVR-Ansagen laden Sie im Tab **Hochladen** oder direkt im Menü-Editor unter [W�
 
 ## Per Telefon aufnehmen {#record}
 
-Statt eine Datei hochzuladen, können Sie eine IVR-Ansage oder die Mailbox-Ansage auch in ein Telefon sprechen. Wählen Sie im Tab **Per Telefon aufnehmen**, was Sie **Aufnehmen** (bei einer IVR-Ansage auch ihren **Namen**), und unter **Telefon klingeln lassen** das Telefon, und klicken Sie auf **Mich anrufen**:
+Statt eine Datei hochzuladen, können Sie eine IVR-Ansage oder die Mailbox-Ansage auch in ein Telefon sprechen. Wählen Sie im Tab **Per Telefon aufnehmen**, was Sie **Aufnehmen** (bei einer IVR-Ansage auch ihren **Namen**), und unter **Telefon klingeln lassen** das Telefon (Tippen der Nummer oder des Namens durchsucht die Liste), und klicken Sie auf **Mich anrufen**:
 
 1. Die Anlage ruft das Telefon an. Nehmen Sie ab und sprechen Sie den Text nach dem Signalton.
 2. Beenden Sie die Aufnahme mit `#`. Das Telefon spielt sie ab.
@@ -45,7 +45,7 @@ Anrufen kann die Anlage nur SIP- und IAX-Telefone. Die Hinweise am Telefon komme
 
 Ein Text-to-Speech-Server kann eine IVR-Ansage oder die Mailbox-Ansage für Sie sprechen. Richten Sie den Server zuerst unter [Text-to-Speech-Server](#tts-server) ein, unten im selben Tab.
 
-Wählen Sie im Tab **Aus Text erzeugen**, was Sie **Erstellen** (bei einer IVR-Ansage auch ihren **Namen**), eine **Stimme** und das **Tempo**, und geben Sie den **Text** ein (bis 2000 Zeichen). **Anhören** spielt das Ergebnis im Browser ab, ohne es zu speichern; **Erstellen** speichert es wie eine hochgeladene Datei. Eine neue Mailbox-Ansage ersetzt die alte und muss übernommen werden.
+Wählen Sie im Tab **Aus Text erzeugen**, was Sie **Erstellen** (bei einer IVR-Ansage auch ihren **Namen**), eine **Stimme** (aus der Liste oder den Namen einer anderen Stimme des Servers eingetippt) und das **Tempo**, und geben Sie den **Text** ein (bis 2000 Zeichen). **Anhören** spielt das Ergebnis im Browser ab, ohne es zu speichern; **Erstellen** speichert es wie eine hochgeladene Datei. Eine neue Mailbox-Ansage ersetzt die alte und muss übernommen werden.
 
 > Der Text wird an den Text-to-Speech-Server gesendet. Verwenden Sie einen Server, dem Sie vertrauen, am besten einen in Ihrem eigenen Netz.
 

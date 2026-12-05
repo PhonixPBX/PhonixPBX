@@ -44,16 +44,16 @@ The tab **General** holds the name and how the menu is reached.
 
 The announcement is played when the call reaches the menu. Callers can press a key while it plays. Choose the **Source**:
 
-- **Uploaded audio**: choose a file under **Announcement**, or drop an audio file (WAV, MP3, OGG or FLAC, up to 16 MB) on the upload area. The file is converted to 8 kHz mono, which is what telephones use, and can be played in the browser. Uploaded announcements are also listed under [*Services → Media*]({{< relref "/services/media.md" >}}).
+- **Uploaded audio**: choose a file under **Announcement** (type part of its name to search the list), or drop an audio file (WAV, MP3, OGG or FLAC, up to 16 MB) on the upload area. The file is converted to 8 kHz mono, which is what telephones use, and can be played in the browser. Uploaded announcements are also listed under [*Services → Media*]({{< relref "/services/media.md" >}}).
 - **Built-in sound**: an Asterisk sound in the prompt language of the system, for example `welcome`. You can also type the name of another installed sound.
 
 > If the system cannot convert other formats, only PCM WAV files are accepted; the error message shows how to convert a file with `sox`.
 
-With **Record by phone** you speak the announcement into a phone instead: enter a **Name**, choose the phone under **Ring phone** and click **Call me**. Answer the call, speak after the tone, press `#` and then `1` to save; the new recording is chosen under **Announcement** right away. The steps are described under [*Services → Media*]({{< relref "/services/media.md#record" >}}).
+With **Record by phone** you speak the announcement into a phone instead: enter a **Name**, choose the phone under **Ring phone** (type its number or name to search) and click **Call me**. Answer the call, speak after the tone, press `#` and then `1` to save; the new recording is chosen under **Announcement** right away. The steps are described under [*Services → Media*]({{< relref "/services/media.md#record" >}}).
 
 The **Recording script** helps you record a matching announcement. **Write from options** fills it from the key options in their order, in the prompt language of the system, for example "For Sales, press 1. For Support, press 2.". Edit the text if you like, **Copy** it, record it with any recording app and upload the file. The script itself is never played.
 
-When a [text-to-speech server]({{< relref "/services/media.md#tts-server" >}}) is set up, **Create from text** speaks the recording script instead: choose a **Voice**, check it with **Listen** and click **Create announcement**. The announcement is named after the menu and chosen under **Uploaded audio** right away; save the menu and apply.
+When a [text-to-speech server]({{< relref "/services/media.md#tts-server" >}}) is set up, **Create from text** speaks the recording script instead: choose a **Voice** from the list or type the name of another voice of the server, check it with **Listen** and click **Create announcement**. The announcement is named after the menu and chosen under **Uploaded audio** right away; save the menu and apply.
 
 ### Keys {#keys}
 
@@ -91,7 +91,7 @@ The tab **Call flow & test** is only there once the menu is saved.
 
 #### Test call {#test-call}
 
-**Test call** rings a phone and connects it to the menu once it is answered, as if the phone had dialled the menu. Choose the phone under **Ring phone** and click **Call me**. Only enabled SIP and IAX phones can be chosen.
+**Test call** rings a phone and connects it to the menu once it is answered, as if the phone had dialled the menu. Choose the phone under **Ring phone** (type its number or name to search) and click **Call me**. Only enabled SIP and IAX phones can be chosen.
 
 The test call uses the menu **as it was last applied**: apply your changes first.
 

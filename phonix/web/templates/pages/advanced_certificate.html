@@ -61,7 +61,7 @@
         </div>
         <div data-show-if="challenge=dns">
           <p class="text-secondary small">{{ _("A TXT record is created through the DNS provider's API. Works for PBXs that are not reachable from the internet and for wildcard names.") }}</p>
-          {{ select("dns_provider_choice", _("DNS provider"), values, errors, providers, empty=_("- choose -")) }}
+          {{ select("dns_provider_choice", _("DNS provider"), values, errors, providers, tom=True, empty=_("- choose -")) }}
           {% for p in provider_list %}
           <div data-show-if="dns_provider_choice={{ p.code }}">
             {% for f in p.fields %}
