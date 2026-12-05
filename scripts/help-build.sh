@@ -8,7 +8,7 @@
 set -eu
 
 # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
-HUGO_VERSION=0.170.1
+HUGO_VERSION=0.171.0
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC="$ROOT/docs/manual"
