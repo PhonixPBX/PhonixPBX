@@ -637,7 +637,7 @@ class _Importer:
                     raise ServiceError(_("%(object)s: unknown media file %(path)s", object=where, path=m.prompt_media))
                 data["prompt_media_id"] = media_ids[m.prompt_media]
             menus[m.id] = data
-            first = {**data, "options": [], "timeout_dest_type": "hangup", "timeout_dest_id": None}
+            first: dict[str, Any] = {**data, "options": [], "timeout_dest_type": "hangup", "timeout_dest_id": None}
             first.update(invalid_dest_type="repeat", invalid_dest_id=None)
             with self.step(where):
                 menu = ivr_svc.create_menu(session, parse(ivr_svc.IvrMenuIn, first), user)
