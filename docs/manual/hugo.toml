@@ -9,6 +9,7 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt", "404"]
 enableGitInfo = false
 enableRobotsTXT = false
 disableAliases = true
+disableHugoGeneratorInject = true
 
 [languages.en]
 contentDir = "content/en"
